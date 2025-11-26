@@ -1,0 +1,5 @@
+body { background: #111; color: #fff; font-family: Arial; padding: 40px; }
+.app-wrapper { max-width: 700px; margin: auto; }
+input, button { width: 100%; padding: 10px; margin: 8px 0; }
+button { background: #4f46e5; color: white; border: none; cursor: pointer; }
+button:hover { opacity: 0.9; }

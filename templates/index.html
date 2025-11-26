@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <header>
+            <h1>🏠 House Price Predictor</h1>
+            <p>Enter details & get price estimate.</p>
+        </header>
+
+        <main class="content">
+            <section class="form-card">
+                <form action="{{ url_for('predict') }}" method="POST">
+                    <label>Area (sq ft)</label>
+                    <input type="number" name="area_sqft" required />
+
+                    <label>Bedrooms</label>
+                    <input type="number" name="bedrooms" required />
+
+                    <label>Bathrooms</label>
+                    <input type="number" name="bathrooms" required />
+
+                    <label>Stories</label>
+                    <input type="number" name="stories" required />
+
+                    <label>Parking Spaces</label>
+                    <input type="number" name="parking" required />
+
+                    <label>City Index</label>
+                    <input type="number" name="city_index" required />
+
+                    <button type="submit">Predict Price</button>
+                </form>
+            </section>
+
+            <section class="result-card">
+                {% if prediction %}
+                <h2>Estimated Price: ₹ {{ prediction }}</h2>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>
